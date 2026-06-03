@@ -1,0 +1,86 @@
+# lightning.pytorch==2.4.0
+test:
+  seed_everything: true
+  trainer:
+    accelerator: gpu
+    strategy: auto
+    devices: '1'
+    num_nodes: 1
+    precision: null
+    logger:
+      class_path: lightning.pytorch.loggers.TensorBoardLogger
+      init_args:
+        save_dir: Z:\group-folder\Users\Maximilian Lipp\Projects\NPE\lightning_logs\paper300\C16 case1 defo
+        name: EXP_PLOT
+        version: null
+        log_graph: false
+        default_hp_metric: true
+        prefix: ''
+        sub_dir: null
+        comment: ''
+        purge_step: null
+        max_queue: 10
+        flush_secs: 120
+        filename_suffix: ''
+    callbacks: null
+    fast_dev_run: false
+    max_epochs: null
+    min_epochs: null
+    max_steps: -1
+    min_steps: null
+    max_time: null
+    limit_train_batches: null
+    limit_val_batches: null
+    limit_test_batches: null
+    limit_predict_batches: null
+    overfit_batches: 0.0
+    val_check_interval: null
+    check_val_every_n_epoch: 1
+    num_sanity_val_steps: null
+    log_every_n_steps: null
+    enable_checkpointing: null
+    enable_progress_bar: null
+    enable_model_summary: null
+    accumulate_grad_batches: 1
+    gradient_clip_val: null
+    gradient_clip_algorithm: null
+    deterministic: null
+    benchmark: null
+    inference_mode: true
+    use_distributed_sampler: true
+    profiler: null
+    detect_anomaly: false
+    barebones: false
+    plugins: null
+    sync_batchnorm: false
+    reload_dataloaders_every_n_epochs: 0
+    default_root_dir: null
+  model:
+    class_path: simulation_based_inference.module.NpeModule
+    init_args:
+      density_estimator_model: nsf
+      num_transforms: 3
+      hidden_features: 64
+      learning_rate: 0.0005
+      embedding: unet
+      embedding_latent: 10
+      embedding_channel: 2
+      embedding_n_layers: 4
+  data:
+    class_path: datamodule.DHMexpModuleStatic
+    init_args:
+      root: null
+      batch_size: 1
+      data_size: 256
+      complex_data: false
+      normalize: true
+      debug: false
+      apodization: true
+      theta_mask: slice(0, 3, 2)
+  get_set_colorscale: false
+  get_set_asml: false
+  get_set_asml_defous: false
+  test_star: false
+  optimizer: null
+  lr_scheduler: null
+  ckpt_path: null

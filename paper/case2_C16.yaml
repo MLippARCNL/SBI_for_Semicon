@@ -1,0 +1,128 @@
+# lightning.pytorch==2.4.0
+fit:
+  trainer:
+    accelerator: gpu
+    strategy: auto
+    devices: '1'
+    num_nodes: 1
+    precision: null
+    logger:
+      class_path: lightning.pytorch.loggers.TensorBoardLogger
+      init_args:
+        save_dir: null
+        name: lightning_logs
+        version: null
+        log_graph: false
+        default_hp_metric: true
+        prefix: ''
+        sub_dir: null
+        comment: ''
+        purge_step: null
+        max_queue: 10
+        flush_secs: 120
+        filename_suffix: ''
+    callbacks:
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        dirpath: null
+        filename: best-{epoch}-{step}
+        monitor: hp_metric
+        verbose: false
+        save_last: true
+        save_top_k: 1
+        save_weights_only: false
+        mode: max
+        auto_insert_metric_name: true
+        every_n_train_steps: null
+        train_time_interval: null
+        every_n_epochs: null
+        save_on_train_epoch_end: null
+        enable_version_counter: true
+    - class_path: lightning.pytorch.callbacks.LearningRateMonitor
+      init_args:
+        logging_interval: step
+        log_momentum: false
+        log_weight_decay: false
+    fast_dev_run: false
+    max_epochs: 300
+    min_epochs: null
+    max_steps: -1
+    min_steps: null
+    max_time: null
+    limit_train_batches: null
+    limit_val_batches: null
+    limit_test_batches: null
+    limit_predict_batches: null
+    overfit_batches: 0.0
+    val_check_interval: 1.0
+    check_val_every_n_epoch: 1
+    num_sanity_val_steps: null
+    log_every_n_steps: 1
+    enable_checkpointing: null
+    enable_progress_bar: null
+    enable_model_summary: null
+    accumulate_grad_batches: 1
+    gradient_clip_val: null
+    gradient_clip_algorithm: null
+    deterministic: null
+    benchmark: null
+    inference_mode: true
+    use_distributed_sampler: true
+    profiler: null
+    detect_anomaly: false
+    barebones: false
+    plugins: null
+    sync_batchnorm: false
+    reload_dataloaders_every_n_epochs: 0
+    default_root_dir: null
+  seed_everything: 0
+  model:
+    class_path: simulation_based_inference.module.NpeModule
+    init_args:
+      density_estimator_model: nsf
+      num_transforms: 3
+      hidden_features: 64
+      optimizer:
+        class_path: torch.optim.Adam
+        init_args:
+          lr: 0.0005
+          betas:
+            - 0.9
+            - 0.999
+          eps: 1.0e-08
+          weight_decay: 0.0
+          amsgrad: false
+          foreach: null
+          maximize: false
+          capturable: false
+          differentiable: false
+          fused: null
+      embedding: unet
+      embedding_latent: 10
+      embedding_channel: 2
+      embedding_n_layers: 4
+  data:
+    class_path: datamodule.H5DataModuleStatic
+    init_args:
+      training_file: ..\Data\2025_02_17\dataset_3_cropped.h5
+      validation_file: ..\Data\2025_02_17\dataset_4_cropped.h5
+      testing_file: ..\Data\2025_02_17\dataset_4_cropped.h5
+      prediction_file: ..\Data\2025_02_17\dataset_4_cropped.h5
+      config_file: ..\Data\2025_02_17\configuration_3.json
+      budget: 1024
+      batch_size: 32
+      num_worker: 0
+      load_to_memory: true
+      shuffle: false
+      pin_memory: true
+      persistent_workers: true
+      worker_init: null
+      transforms: null
+      filter_fnc: null
+      filter_prior: null
+      theta_mask: slice(0, 1, None)
+  get_set_colorscale: false
+  get_set_asml: false
+  optimizer: null
+  lr_scheduler: null
+  ckpt_path: null
